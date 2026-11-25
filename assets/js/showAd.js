@@ -16,14 +16,14 @@ import ReactDOM from 'react-dom';
 //console.log('videoStuff A is ' + videoStuff);
 
 function App() {
-    //const queryParameters = new URLSearchParams(window.location.search);
-    //const lastFour = queryParameters.get('lastFour');
-    //const faveNums = queryParameters.get('faveNums');
-    //const pronoun = queryParameters.get('pronoun');
+    const queryParameters = new URLSearchParams(window.location.search);
+    console.log("In showAd.js, queryParameters is " + queryParameters);
+    const store = queryParameters.get('store') || "1";
+    const incr = queryParameters.get("incr") || "0";
     return (
         <div className="row">
           <div className="col-12" style={{ background: '#004283', height: '100%vh' }}>
-             <ShowAdContent />
+             <ShowAdContent store={store} incr={incr} />
           </div>
         </div>
     );

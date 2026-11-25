@@ -10,11 +10,6 @@ class ShowAdContent extends Component {
         window.removeEventListener("keydown", this.markInteraction);
     };
 
-    componentDidMount() {
-        window.addEventListener("pointerdown", this.markInteraction);
-        window.addEventListener("keydown", this.markInteraction);
-    }
-
     componentWillUnmount() {
         window.removeEventListener("pointerdown", this.markInteraction);
         window.removeEventListener("keydown", this.markInteraction);
@@ -23,27 +18,35 @@ class ShowAdContent extends Component {
     jQuerycode = () => {
       console.log("At top of jQuerycode() in showAdContent");
 
-      //document.cookie = encodeURI("incr=1");
+      let muted = false;
+      
+      let store = this.props.store;
+      let incr = this.props.incr;
+      console.log("store =", store);
+      console.log("incr =", incr);
 
-      function getCookie(cname) {
-          var name = cname + "=";
-          var ca = document.cookie.split(';');
-          for (var i = 0; i < ca.length; i++) {
-              var c = ca[i];
-              while (c.charAt(0) == ' ') {
-                  c = c.substring(1);
-              }
-              if (c.indexOf(name) == 0) {
-                  return c.substring(name.length, c.length);
-              }
-          }
-          return "";
-      }
+//      let searchStr = window.location.search;
+//      
+//      console.log("searchStr is " + searchStr);
+//
+//      if (searchStr.length > 0) {
+//        var storePos = searchStr.indexOf("store");
+//        var incrPos = searchStr.indexOf("incr");
+//        if (storePos >= 0) {
+//          var store = searchStr.substring(storePos + 6, storePos + 7);
+//        }
+//        if (incrPos >= 0) {
+//          var incr = searchStr.substring(incrPos + 5, incrPos + 6);
+//        }
+//      } else {
+//        var incr = '0';
+//        var store = '1';
+//      }
+//      
+//      console.log ("store is " + store);
+//      console.log ("incr is " + incr);
       
-      let incr = decodeURI(getCookie("incr"));
-      console.log(`the cookie 'incr' in showAd is: `, incr);
-      
-      if (incr == '' || incr == null || typeof incr == "undefined") {
+      if (typeof incr == "undefined" || incr == '' || incr == null || isNaN(incr)) {
         incr = 0;
       } else {
         incr++;
@@ -52,10 +55,6 @@ class ShowAdContent extends Component {
         }
       }
       
-      document.cookie = encodeURI("incr=" + incr);
-      console.log("incr cookie being set to " + incr);
-      let muted = false;
-      let searchStr = window.location.search;
       let videoDone = false;
       let clickedAlready = false;
       //const tenDigit = searchStr.substring(10, 20);
@@ -73,53 +72,53 @@ class ShowAdContent extends Component {
          console.log("replaying is true");
          switch(nextSubstituteVideo) {
            case 0:
-             thisVideo.src = "./assets/ads/Pepsi steps on Coke.mp4";
+             thisVideo.src = "./assets/ads/Pepsi Coke boy no text.mp4";
              thisVideo.load();
              videoDone = false;
              nextSubstituteVideo++;
-             thisVideo.play();
+             //thisVideo.play();
              break;
            case 1:
-             thisVideo.src = "./assets/ads/Coors 480.mp4";
+             thisVideo.src = "./assets/ads/Coors no text.mp4";
              thisVideo.load();
              videoDone = false;
              nextSubstituteVideo++;
-             thisVideo.play();
+             //thisVideo.play();
              break;
            case 2:
-             thisVideo.src = "./assets/ads/Budweiser.mp4";
+             thisVideo.src = "./assets/ads/Budweiser no text.mp4";
              thisVideo.load();
              videoDone = false;
              nextSubstituteVideo++;
-             thisVideo.play();
+             //thisVideo.play();
              break;
            case 3:
-             thisVideo.src = "./assets/ads/Snickers-White.mp4";
+             thisVideo.src = "./assets/ads/Snickers no text.mp4";
              thisVideo.load();
              videoDone = false;
              nextSubstituteVideo++;
-             thisVideo.play();
+             //thisVideo.play();
              break;
            case 4:
-             thisVideo.src = "./assets/ads/Hershey 1980 23 sec.mp4";
+             thisVideo.src = "./assets/ads/Hershey no text.mp4";
              thisVideo.load();
              videoDone = false;
              nextSubstituteVideo++;
-             thisVideo.play();
+             //thisVideo.play();
              break;
            case 5:
-             thisVideo.src = "./assets/ads/Coke.mp4";
+             thisVideo.src = "./assets/ads/Coke hilltop with no text.mp4";
              thisVideo.load();
              videoDone = false;
              nextSubstituteVideo = 0;
-             thisVideo.play();
+             //thisVideo.play();
              break;
            default:
-             thisVideo.src = "./assets/ads/Coke.mp4";
+             thisVideo.src = "./assets/ads/Coke hilltop with no text.mp4";
              thisVideo.load();
              videoDone = false;
              nextSubstituteVideo = 0;
-             thisVideo.play();
+             //thisVideo.play();
              break;
          }
       } else {
@@ -127,59 +126,63 @@ class ShowAdContent extends Component {
         thisVideo.src = "./assets/ads/Coke.mp4";
       }
 
-      //const faveNums = searchStr.substring(30, ampPos);
-      if (searchStr.length > 0) {
-        var faveNums = searchStr.substring(10, ampPos);
-        var pronoun = searchStr.substring(ampPos+9,ampPos+12);
-        //const pronoun = searchStr.substring(ampPos+9);
-      } else {
-        var faveNums = '';
-        var pronoun = '';
-        //const pronoun = searchStr.substring(ampPos+9);
-      }
-      //document.getElementById('anchorStuff').href = "Screen5.html?lastFour=" + lastFour +"&faveNums=" + faveNums + "&pronoun=" +pronoun;
-      //document.getElementById('anchorStuff').href = "screen5?lastFour=" + lastFour + "&faveNums=" + faveNums + "&pronoun=" + pronoun;
-//      thisVideo.src = "./assets/ads/Coke.mp4";
-//      if (startWithSubstituteVideo) {
-//        thisVideo.src = "./assets/ads/PEPSI-480.mp4";
-//      } else {
-//        thisVideo.src = "./assets/ads/Coke.mp4";
-//      }
       document.getElementById('forceNextScreen').onclick = function() {
         thisVideo.pause();
         //thisVideo.src = null;
         //document.getElementById('forceNextScreen').href = "screen5?tenDigit=" + tenDigit + "&faveNums=" + faveNums + "&pronoun=" + pronoun;
         //document.getElementById('forceNextScreen').href = "screen5?faveNums=" + faveNums + "&pronoun=" + pronoun;
-        window.location.href = "Screen1.html";
+        window.location.href = "Screen1.html?store=" + store + "&incr=" + incr;
       }
-      document.getElementById('forceFullScreen').onclick = function() {
-        document.getElementById('video_container4').requestFullscreen();
-        document.getElementById('FourSnacksVideo2').style.height = '100%';
-        document.getElementById('FourSnacksVideo2').style.width = '100%';
-      }
-//      document.getElementById('anchorStuff').onclick = function() {
-//        if (videoDone) {
-//          //document.getElementById('anchorStuff').href = "screen5?tenDigit=" + tenDigit + "&faveNums=" + faveNums + "&pronoun=" + pronoun;
-//          document.getElementById('anchorStuff').href = "screen5?faveNums=" + faveNums + "&pronoun=" + pronoun;
-//        } else {
-//          document.getElementById('tapForFreePlay').style.backgroundColor = 'blue';
-//          document.getElementById('tapForFreePlay').style.color = 'white';
-//          document.getElementById('tapForFreePlay').innerText = "Wait for video to end...";
-//          clickedAlready = true;
-//        }
-//      }
       document.getElementById('FourSnacksVideo2').addEventListener("click", function (event) {
         //document.getElementById('anchorStuff').click();
         event.preventDefault(); // Prevents the default action
       });
       
+      thisVideo.onerror = function(e) {
+          console.log("VIDEO ERROR", e);
+      };
+
+      thisVideo.onloadedmetadata = function() {
+          console.log(
+              "loaded metadata",
+              thisVideo.videoWidth,
+              thisVideo.videoHeight
+          );
+      };
+      
       thisVideo.onended = function() {
          console.log("At top of onended function");
-         window.location.href = "Screen1.html";
+         window.location.href = "Screen1.html?store=" + store + "&incr=" + incr;
       }
+      
       thisVideo.oncanplaythrough = function() {
-         thisVideo.play();
-      }; 
+
+          console.log("CAN PLAY");
+
+          const v = document.getElementById('FourSnacksVideo2');
+
+          console.log('offsetWidth =', v.offsetWidth);
+          console.log('offsetHeight =', v.offsetHeight);
+
+          const c = document.getElementById('video_container4');
+
+          console.log('containerWidth =', c.offsetWidth);
+          console.log('containerHeight =', c.offsetHeight);
+
+          console.log(
+              getComputedStyle(
+                  document.getElementById('video_container4')
+              ).width
+          );
+          
+          console.log(
+              getComputedStyle(
+                  document.getElementById('FourSnacksVideo2')
+              ).width
+          );
+
+          thisVideo.play();
+      };
       //let videoStuff = window.sessionStorage.getItem("videoList");
       //var sessionstorage = require('sessionstorage');
       //let videoStuff = sessionstorage.getItem("videoList");
@@ -192,6 +195,8 @@ class ShowAdContent extends Component {
     }
 
     componentDidMount() {
+      window.addEventListener("pointerdown", this.markInteraction);
+      window.addEventListener("keydown", this.markInteraction);
       console.log("In showAdContent: Before jQuerycode()");
       this.jQuerycode();
     }
@@ -202,10 +207,9 @@ class ShowAdContent extends Component {
         <div id="screen4Div" className="row bg-white" 
              style={{ padding: '1em 0 0 0' }}>
             <a id="forceNextScreen" href="#"></a>
-            <a id="forceFullScreen" href="#">&#9931; Fullscreen</a>
             <div className="col-10 offset-1">
                 <div className="row">
-                    <div className="font-weight-bolder my-5 standardText2 topOfHome">
+                    <div className="col-12 font-weight-bolder my-5 standardText2 topOfHome">
                       <div className="topOfHome2 text-center">
                         <div className="centeredStuff">
   						          <div>
@@ -215,7 +219,17 @@ class ShowAdContent extends Component {
                                   &nbsp;
                                 </div>
                               </a>
-                              <video id="FourSnacksVideo2" muted autoplay playsinline>
+                              <video
+                                  id="FourSnacksVideo2"
+                                  muted
+                                  autoPlay
+                                  playsInline
+                                  style={{
+                                    width: '100vw',
+                                    height: '95vh',
+                                    objectFit: 'contain'
+                                  }}
+                                >
                                   <source id="Screen4Video" type="video/mp4" />
                               </video>
                             </div>

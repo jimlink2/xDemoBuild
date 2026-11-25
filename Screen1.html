@@ -209,12 +209,11 @@
       }
 
       function getSearchInfo() {
-        //var searchStr = window.location.search;
         let anchorSearch = "";
         const params = new URLSearchParams(window.location.search);
         const incr = Number(params.get("incr") || 0);
         const lastFour = params.get("lastFour") || "";
-        const store = params.get("store") || "";
+        const store = params.get("store") || "1";
         const pronoun = params.get("pronoun") || "";
         const phonePlays = Number(params.get("phonePlays") || 0);
         const faveNums = params.get("faveNums") || "";
@@ -231,15 +230,12 @@
         console.log("Screen1 params:", { incr, store, lastFour, lastReset, pronoun, phonePlays, faveNums, playsRaw });
 
         if (params.toString() !== "") {
-        //if (searchStr != '') {
-          //var exceededPlays = searchStr.indexOf("playsExceeded");
           const exceededPlays = Number(params.get("playsExceeded") || 0);
           if (exceededPlays > 0) {
             anchorSearch = '';
             playDiv.style.visibility = 'visible';
             playDiv.style.display = 'block';
           } else {
-            //var anchorSearch = "?tenDigit=" + tenDigit + "&faveNums=" + faveNums + "&pronoun=" + pronoun;
             anchorSearch =
               "?faveNums=" + encodeURIComponent(faveNums) +
               "&store=" + encodeURIComponent(store) +
@@ -271,16 +267,16 @@
         document.getElementById('screen2HREF').href = "Screen2.html" + anchorSearch;
         document.getElementById('screen3HREF').href = "Screen3.html" + anchorSearch;
 //        if (anchorSearch == '') {
-//          var timeoutId = setTimeout(showAd, 30000);
+          var timeoutId = setTimeout(showAd, 30000, anchorSearch);
 //        }
         setupDemoMode();
         setupAdminMode();
         setupDirectMixMode();
       }
       
-//      function showAd() {
-//        window.location.href = "showAd.html";
-//      }
+      function showAd(parmAnchor) {
+        window.location.href = "showAd.html" + parmAnchor;
+      }
     </script>
 </head>
 

@@ -10,9 +10,27 @@
     <link rel="stylesheet" href="bootstrap.min.css" />
     <link href="./assets/css/default.css" rel="stylesheet" />
     <script>console.log('In showAd.html');</script>
+    <script>
+      function getSearchInfo() {
+        let anchorSearch = "";
+        const params = new URLSearchParams(window.location.search);
+        const incr = params.get("incr") || "0";
+        const store = params.get("store") || "1";
+        
+        console.log("showAd.html params:", { incr, store });
+
+        if (params.toString() !== "") {
+            anchorSearch =
+              "?store=" + store +
+              "&incr=" + incr ;
+        } else {
+          anchorSearch = '';
+        }
+      }
+    </script>
 </head>
 
-<body>
+<body onload="getSearchInfo()">
     <div id="container" class="container-fluid">
     </div>
 
