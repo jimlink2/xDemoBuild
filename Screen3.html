@@ -107,6 +107,13 @@
                                 </div>
                              </div>
                           </div>
+                          <div id="InstructionDiv">
+                            For 3-digit guess, 
+                            tap the Submit button now.
+                            For 4-digit guess, tap another
+                            digit and then tap the Submit
+                            button.
+                          </div>
                           <div id="TooManyPlaysWarning">
                             No more guesses today.<br>
                             Come back tomorrow.
@@ -250,9 +257,15 @@
       var fourDigitsChosen = false;
       var numbersChosen = false;
       var activePanel = 'four_digits';
+      const InstructionDiv = document.getElementById("InstructionDiv");
       
       function change_visibility (new_visibility) {
         document.getElementById("enterButton2Mask").style.visibility = new_visibility;
+        if (new_visibility == "hidden") {
+          InstructionDiv.style.display = "block";
+        } else {
+          InstructionDiv.style.display = "none";
+        }
       }
       
       function mark_as_clicked (radio_clicked) {
