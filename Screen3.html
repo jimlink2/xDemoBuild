@@ -258,11 +258,33 @@
         for (let i = 0; i < collection.length; i++) {
           collection[i].style.border = "5px solid white";
           collection[i].style.borderRadius = "45px";
+          switch (i) {
+            case 0:
+              collection[i].src = "./assets/img/femaleBall.png";
+              break;
+            case 1:
+              collection[i].src = "./assets/img/maleBall.png";
+              break;
+            case 2:
+              collection[i].src = "./assets/img/noGenderBall.png";
+              break;
+          }
         }
         // Now give the clicked image a visible border:
         var img_element = radio_clicked;
         img_element.style.border = "5px solid red";
         img_element.style.borderRadius = "45px";
+        switch (radio_clicked.id) {
+          case "femaleImg":
+            radio_clicked.src = "./assets/img/femaleBallClicked.png";
+            break;
+          case "maleImg":
+            radio_clicked.src = "./assets/img/maleBallClicked.png";
+            break;
+          case "nogenderImg":
+            radio_clicked.src = "./assets/img/neutralBallClicked.png";
+            break;
+        }
       }
       
       function genderClicked(image_clicked) {
