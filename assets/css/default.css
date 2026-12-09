@@ -7,7 +7,9 @@
 #vid7 iframe,
 #vid8 iframe {
  /*height: 200px !important;*/
- height: 180px !important;
+ /*height: 180px !important;*/
+ width: 200px !important;
+ height: 270px !important;
 }
 
 #vid1,
@@ -19,11 +21,14 @@
 #vid7,
 #vid8 {
  /*height: 200px !important;*/
- height: 180px !important;
+ /*height: 180px !important;*/
+ width: 200px !important;
+ height: 270px !important;
 }
 
 .localVideo {
-  height: 220px !important;
+  /*height: 220px !important;*/
+  height: 330px !important;
   margin-top: -90px;
 }
 
@@ -40,16 +45,16 @@
 }
 
 #vid1_num_b {
-  margin-left: 1em;
-  margin-right: 2em;
+  margin-left: 1.5em;
+  margin-right: 3.7em;
 }
 
 #vid2_num_b {
-  margin-right: 2em;
+  margin-right: 3.7em;
 }
 
 #vid3_num_b {
-  margin-right: 2em;
+  margin-right: 3.7em;
 }
 
 #vid4_num_b {
@@ -368,7 +373,7 @@ video, video * {
   visibility: hidden;
   color: white;
   position: Absolute;
-  left: 15em;
+  left: 18em;
   top: 480px;
   font-weight: bold;
   font-size: 2.4em;
@@ -1427,7 +1432,8 @@ li.nav-item.active a.nav-link {
 }
 
 #video_container5 {
-  height: 320px !important;
+  /*height: 320px !important;*/
+  height: 410px !important;
   /*height: 270px !important;*/
   /*margin-left: auto !important;
   margin-right: auto !important;*/
@@ -2273,7 +2279,9 @@ li.nav-item.active a.nav-link {
 #funnel_container2 {
   /*display: flex !important;
   flex-direction: row !important;*/
-  width: 500px;
+  /*width: 500px;*/
+  width: 800px;
+  height: 400px !important;
 }
 
 /* The following @media queries are for MEDIUM screens: */
