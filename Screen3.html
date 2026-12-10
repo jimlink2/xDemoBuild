@@ -258,13 +258,42 @@
       var numbersChosen = false;
       var activePanel = 'four_digits';
       const InstructionDiv = document.getElementById("InstructionDiv");
+      var flashButtonInterval = null;
+      var submitVisible = true;
+      var submit_button_obj = document.getElementById("numpad-submit-plain");
+      
+      function flashIt() {
+        submitVisible = !submitVisible;
+        if (submitVisible) {
+          submit_button_obj.src = "./assets/img/Ball_submit.png";
+        } else {
+          submit_button_obj.src = "./assets/img/Ball_submit_empty.png";
+        }
+      }
+      
+      function flashSubmitButton(active) {
+        if (active) {
+          if (flashButtonInterval) { // don't recreate it
+            return;
+          }
+          flashButtonInterval = setInterval(flashIt, 1000);
+        } else {
+          if (flashButtonInterval) {
+            clearInterval(flashButtonInterval);
+            flashButtonInterval = null;
+          }
+          submit_button_obj.src = "./assets/img/Ball_submit.png";
+        }
+      }
       
       function change_visibility (new_visibility) {
         document.getElementById("enterButton2Mask").style.visibility = new_visibility;
         if (new_visibility == "hidden") {
           InstructionDiv.style.display = "block";
+          flashSubmitButton(true);
         } else {
           InstructionDiv.style.display = "none";
+          flashSubmitButton(false);
         }
       }
       
