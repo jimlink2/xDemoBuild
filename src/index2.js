@@ -736,14 +736,15 @@ async function getFallbackId(label, currentId) {
 // Create manager
 const retryManager = new VideoRetryManager(getFallbackId);
 
-function nextMovie(movieNumber) {
+function nextMovie(movieNumber, numberOfDigits) {
     let tempMovie;
     let tempPlayer;
     //let tempDoc;
     var currWin;
     var winningNumStr;
     var lastDigit;
-    let tempDoc2;
+    var tempDoc2;
+    let combinedNums;
     
     console.log('nextMovie with movieNumber ' + movieNumber.toString());
     //console.log('muted is ' + muted.toString());
@@ -753,21 +754,29 @@ function nextMovie(movieNumber) {
     console.log('window.runScript is ' + window.runScript);
     if (!window.runScript) return;
     if (movieNumber === false) {
+      if (numberOfDigits == 4) {
+        tempDoc2 = document.getElementById("vid4_num_b");
+        tempDoc2.style.opacity = 1;
+        lastDigit = getNumberFromId(tempList[3]);
+        combinedNums = `${getNumberFromId(tempList[0])}${getNumberFromId(tempList[1])}${getNumberFromId(tempList[2])}${getNumberFromId(tempList[3])}`;
+      } else if (numberOfDigits == 3) {
+        tempDoc2 = document.getElementById("vid3_num_b");
+        tempDoc2.style.opacity = 1;
+        lastDigit = getNumberFromId(tempList[2]);
+        combinedNums = `${getNumberFromId(tempList[0])}${getNumberFromId(tempList[1])}${getNumberFromId(tempList[2])}`;
+      }
+      
       if (playAlreadySaved)
       {
           //alert("Already saved - skipping");
           return;
       }
       playAlreadySaved = true;
-      tempDoc2 = document.getElementById("vid4_num_b");
-      tempDoc2.style.opacity = 1;
-      lastDigit = getNumberFromId(tempList[3]);
       console.log('lastDigit at FALSE: ' + lastDigit);
       //currWin = document.getElementById('winning_number').innerHTML;
       //document.getElementById('winning_number').innerHTML = currWin + lastDigit;
-      let combinedNums = `${getNumberFromId(tempList[0])}${getNumberFromId(tempList[1])}${getNumberFromId(tempList[2])}${getNumberFromId(tempList[3])}`;
       //let combinedNums = `${getNumberFromId(tempList[1])}${getNumberFromId(tempList[2])}${getNumberFromId(tempList[3])}`;
-      var circleStr = buildDisplayDigits(''+combinedNums);
+      var circleStr = buildDisplayDigits('' + combinedNums);
 
       // --------------------------------------
       // URL-BASED STATE (no cookies anymore)
@@ -835,6 +844,7 @@ function nextMovie(movieNumber) {
       const playInterval = now - lastReset;
       
       console.log("playInterval is", playInterval);
+      console.log("combinedNums is " + combinedNums + " and faveNums is " + faveNums);
       
       if (faveNums.length == 4 && faveNums == combinedNums) {
       //if (combinedNums == combinedNums) {
@@ -844,7 +854,8 @@ function nextMovie(movieNumber) {
         if (replayTimeout != null && typeof replayTimeout != "undefined") {
           clearTimeout(replayTimeout);
         }
-      } else if (faveNums.length == 3 &&  faveNums == combinedNums.substring(1)) {
+      //} else if (faveNums.length == 3 &&  faveNums == combinedNums.substring(1)) {
+      } else if (faveNums.length == 3 &&  faveNums == combinedNums) {
         //Allowing a win on the last 3 digits of the winning number
         console.log('WINNER!');
         document.getElementById("WinnerButton").style.visibility = 'visible';
@@ -913,7 +924,7 @@ function nextMovie(movieNumber) {
               player1.ontimeupdate = () => {
                 if (player1.currentTime >= 4.6) {
                   player1.pause();
-                  nextMovie(2);
+                  nextMovie(2, numberOfDigits);
                 }
               };
             }
@@ -978,7 +989,7 @@ function nextMovie(movieNumber) {
               player2.ontimeupdate = () => {
                 if (player2.currentTime >= 4.6) {
                   player2.pause();
-                  nextMovie(3);
+                  nextMovie(3, numberOfDigits);
                 }
               };
             }
@@ -1042,7 +1053,11 @@ function nextMovie(movieNumber) {
               player3.ontimeupdate = () => {
                 if (player3.currentTime >= 4.6) {
                   player3.pause();
-                  nextMovie(4);
+                  if (numberOfDigits == 4) {
+                    nextMovie(4, numberOfDigits);
+                  } else if (numberOfDigits == 3) {
+                    nextMovie(false, numberOfDigits);
+                  }
                 }
               };
             }
@@ -1072,68 +1087,71 @@ function nextMovie(movieNumber) {
               movie4.innerHTML = "";
               
               console.log('muted is ' + muted);
-              // Build local video element
-              movie4.innerHTML = `
-                <video 
-                  id="player4" 
-                  class="localVideo"
-                  playsinline
-                  ${muted ? "muted" : ""}
-                >
-                  <source src="./videos/${tempInitialRandomVidIds[3]}.mp4" type="video/mp4">
-                </video>
-              `;
               
-              const player4 = document.getElementById("player4");
-              
-              console.log(player4.querySelector("source").src);
-              // Autoplay when ready
-              player4.onloadeddata = () => {
-                if (!muted) player4.volume = 1;
-                player4.play();
-              };
-              player4.oncanplay = () => {
-                player4.muted = false;   // unmute AFTER canplay
-                player4.volume = 1;
-                movie4.style.opacity = 1;
-                player4.play();
-              };
-              // Events
-              player4.onplay = () => console.log("player3 is playing...");
-              player4.onpause = () => console.log("player3 is paused...");
-              
-              player4.ontimeupdate = () => {
-                if (player4.currentTime >= 4.6) {
-                  player4.pause();
-                  nextMovie(false);
+              if (numberOfDigits == 4) {
+                // Build local video element
+                movie4.innerHTML = `
+                  <video 
+                    id="player4" 
+                    class="localVideo"
+                    playsinline
+                    ${muted ? "muted" : ""}
+                  >
+                    <source src="./videos/${tempInitialRandomVidIds[3]}.mp4" type="video/mp4">
+                  </video>
+                `;
+                
+                const player4 = document.getElementById("player4");
+                
+                console.log(player4.querySelector("source").src);
+                // Autoplay when ready
+                player4.onloadeddata = () => {
+                  if (!muted) player4.volume = 1;
+                  player4.play();
+                };
+                player4.oncanplay = () => {
+                  player4.muted = false;   // unmute AFTER canplay
+                  player4.volume = 1;
+                  movie4.style.opacity = 1;
+                  player4.play();
+                };
+                // Events
+                player4.onplay = () => console.log("player3 is playing...");
+                player4.onpause = () => console.log("player3 is paused...");
+                
+                player4.ontimeupdate = () => {
+                  if (player4.currentTime >= 4.6) {
+                    player4.pause();
+                    nextMovie(false, numberOfDigits);
+                  }
+                };
+            
+                // Build combined winning number
+                let combinedNums =
+                  `${getNumberFromId(tempList[0])}` +
+                  `${getNumberFromId(tempList[1])}` +
+                  `${getNumberFromId(tempList[2])}` +
+                  `${getNumberFromId(tempList[3])}`;
+            
+                let rawGameNumber =
+                  document.getElementById('selections-drawingnumber').innerHTML;
+            
+                gameNumber = padWithZeros(parseInt(rawGameNumber.substr(8, 4)));
+            
+                currentWinningNumber = '';
+                for (let key in combinedNums) {
+                  currentWinningNumber += '' + combinedNums[key];
                 }
-              };
-          
-              // Build combined winning number
-              let combinedNums =
-                `${getNumberFromId(tempList[0])}` +
-                `${getNumberFromId(tempList[1])}` +
-                `${getNumberFromId(tempList[2])}` +
-                `${getNumberFromId(tempList[3])}`;
-          
-              let rawGameNumber =
-                document.getElementById('selections-drawingnumber').innerHTML;
-          
-              gameNumber = padWithZeros(parseInt(rawGameNumber.substr(8, 4)));
-          
-              currentWinningNumber = '';
-              for (let key in combinedNums) {
-                currentWinningNumber += '' + combinedNums[key];
+            
+                currentGameNumber = gameNumber;
+            
+                console.log(
+                  'A currentGameNumber: ' +
+                  currentGameNumber +
+                  ' currentWinningNumber: ' +
+                  currentWinningNumber
+                );
               }
-          
-              currentGameNumber = gameNumber;
-          
-              console.log(
-                'A currentGameNumber: ' +
-                currentGameNumber +
-                ' currentWinningNumber: ' +
-                currentWinningNumber
-              );
             }
             break;
           default:
@@ -1295,7 +1313,7 @@ function startScript(faveNums, pronoun) {
           });
       }
       
-      console.log('lastReset 1185 in index2 is ' + lastReset);
+      console.log('lastReset at line 1298 in index2 is ' + lastReset);
       
       // Build the circles
       const faveNumStr = buildCircles(faveNums);
@@ -1363,8 +1381,14 @@ function startScript(faveNums, pronoun) {
 //        player8.setVolume(1);
     }
     
-    console.log('calling nextMovie(1) in startScript()...');
-    nextMovie(1);
+    console.log("faveNums is #" + faveNums + "#");
+    if (faveNums.length == 3) {
+      console.log('calling nextMovie(1, 3) in startScript()...');
+      nextMovie(1, 3);
+    } else if (faveNums.length == 4) {
+      console.log('calling nextMovie(1, 4) in startScript()...');
+      nextMovie(1, 4);
+    }
 }
 
 function tallyZero4() {
