@@ -1384,9 +1384,17 @@ function startScript(faveNums, pronoun) {
     console.log("faveNums is #" + faveNums + "#");
     if (faveNums.length == 3) {
       console.log('calling nextMovie(1, 3) in startScript()...');
+      document.getElementById("vid1").style.marginLeft = '6em';
+      document.getElementById("vid4").style.display = 'none';
+      document.getElementById("vid1_num_b").style.marginLeft = '3.5em';
+      document.getElementById("vid4_num_b").style.display = 'none';
       nextMovie(1, 3);
     } else if (faveNums.length == 4) {
       console.log('calling nextMovie(1, 4) in startScript()...');
+      document.getElementById("vid1").style.marginLeft = '0em';
+      document.getElementById("vid4").style.display = 'inline-block';
+      document.getElementById("vid1_num_b").style.marginLeft = '1.5em';;
+      document.getElementById("vid4_num_b").style.display = 'inline-block';
       nextMovie(1, 4);
     }
 }
