@@ -1892,16 +1892,16 @@ li.nav-item.active a.nav-link {
 #InstructionDiv {
   display: none;
   color: white;
-  width: 600px;
-  height: 7em;
-  position: relative;
-  left: 600px;
-  top: 100px;
+  width: 99%;
+  height: 3em;
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
   background-color: rgb(64,164,64);
   z-index: 255;
   border-radius: 7px;
   font-size: 2em;
-  padding: 1em;
+  padding: 0.25em;
 }
 
 #TooManyPlaysWarning {
