@@ -1313,7 +1313,7 @@ function startScript(faveNums, pronoun) {
           });
       }
       
-      console.log('lastReset at line 1298 in index2 is ' + lastReset);
+      console.log('lastReset at line 1316 in index2 is ' + lastReset);
       
       // Build the circles
       const faveNumStr = buildCircles(faveNums);
