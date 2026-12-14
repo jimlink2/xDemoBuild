@@ -1892,10 +1892,10 @@ li.nav-item.active a.nav-link {
 #InstructionDiv {
   display: none;
   color: white;
-  width: 99%;
+  width: 80%;
   height: 3em;
   position: absolute;
-  left: 10px;
+  left: 10%;
   bottom: 10px;
   background-color: rgb(64,164,64);
   z-index: 255;
