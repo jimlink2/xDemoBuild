@@ -808,8 +808,10 @@ function nextMovie(movieNumber, numberOfDigits) {
           playResult = "WIN";
       }
       else if (
+//          faveNums.length == 3 &&
+//          faveNums == combinedNums.substring(1))
           faveNums.length == 3 &&
-          faveNums == combinedNums.substring(1))
+          faveNums == combinedNums)
       {
           playResult = "WIN";
       }
@@ -1348,9 +1350,11 @@ function startScript(faveNums, pronoun) {
     //document.getElementById('tenDigit').innerText = "Player I.D. " + lastFour;
     //document.getElementById('faveNums').innerText = "Submitted No. " + faveNums;
     //document.getElementById('faveNums').innerText = "Player's No. " + faveNums;
-    document.getElementById('winning_number').innerHTML = "Hit No. <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span>";
-    //document.getElementById('winning_number').innerHTML = "Winning No. <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span>";
-    //alert('in startScript() at gameNo...');
+    if (faveNums.length == 3) {
+      document.getElementById('winning_number').innerHTML = "Hit No. <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span>";
+    } else if (faveNums.length == 4) {
+      document.getElementById('winning_number').innerHTML = "Hit No. <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span> <span class='lowerunder'>&nbsp;</span><span class='lowerunder'>&nbsp;</span>";
+    }
     let gameNoDiv = document.getElementById('gameNo');
     gameNoDiv.style.visibility = 'visible';
     

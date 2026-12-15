@@ -17,17 +17,18 @@
             fileContent = xhr.responseText || '[empty]';
             if (elementId == 'Screen2Para1' || elementId == 'Screen2Para3') {
               // do your replacements here
-              if (store == 1) {
-                fileContent = fileContent.replace(/CVS/g, 'SHEETZ');
-              } else if (store == 2) {
-                // leave it as it is ... this is CVS
-              } else if (store == 3) {
-                fileContent = fileContent.replace(/CVS/g, 'Coen');
-              } else if (store == 4) {
-                fileContent = fileContent.replace(/CVS/g, 'Primero');
-              } else {
-                fileContent = fileContent.replace(/CVS/g, '&lt;store&gt;');
-              }
+//              if (store == 1) {
+//                fileContent = fileContent.replace(/CVS/g, 'SHEETZ');
+//              } else if (store == 2) {
+//                // leave it as it is ... this is CVS
+//              } else if (store == 3) {
+//                fileContent = fileContent.replace(/CVS/g, 'Coen');
+//              } else if (store == 4) {
+//                fileContent = fileContent.replace(/CVS/g, 'Primero');
+//              } else {
+//                fileContent = fileContent.replace(/CVS/g, '&lt;store&gt;');
+//              }
+              fileContent = fileContent.replace(/CVS/g, 'Colorball');
             }
             document.getElementById(elementId).innerHTML = fileContent;
           }
