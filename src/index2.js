@@ -221,6 +221,9 @@ if (unmuteBtn) unmuteBtn.addEventListener('click', toggleMute, false);
 const replayBtn = document.getElementById("ReplayButton");
 if (replayBtn) replayBtn.addEventListener('click', replayGame, false);
 
+const winnerBtn = document.getElementById("WinnerButton");
+if (winnerBtn) winnerBtn.addEventListener('click', winnerRestart, false);
+
 const tooManyBtn = document.getElementById("TooManyReplays");
 if (tooManyBtn) tooManyBtn.addEventListener('click', backToStart, false);
 
@@ -330,6 +333,13 @@ function replayGame() {
 }
 
 function backToStart() {
+  let playsEncoded = Object.entries(plays)
+  .map(([id, count]) => `${id}:${count}`)
+  .join(",");
+  window.location.href = "Screen1.html?store=" + store + "&lastReset=" + lastReset + "&plays=" + playsEncoded;
+}
+
+function winnerRestart() {
   let playsEncoded = Object.entries(plays)
   .map(([id, count]) => `${id}:${count}`)
   .join(",");
@@ -849,7 +859,7 @@ function nextMovie(movieNumber, numberOfDigits) {
       console.log("combinedNums is " + combinedNums + " and faveNums is " + faveNums);
       
       if (faveNums.length == 4 && faveNums == combinedNums) {
-      //if (combinedNums == combinedNums) {
+      //if (combinedNums == combinedNums) {  // TEST TEST TEST
         console.log('WINNER!');
         document.getElementById("WinnerButton").style.visibility = 'visible';
         document.getElementById("ReplayButton").style.visibility = 'hidden';

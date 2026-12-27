@@ -376,35 +376,35 @@ video, video * {
   color: white;
   position: Absolute;
   left: 18em;
-  top: 480px;
+  top: 200px;
   font-weight: bold;
   font-size: 2.4em;
   background: #00f;
-  padding: 0.2em;
+  padding: 0.2em 1em;
   cursor: pointer;
 }
 #WinnerButton {
   visibility: hidden;
   color: white;
   position: Absolute;
-  left: 14em;
-  top: 550px;
+  left: 17em;
+  top: 200px;
   font-weight: bold;
   font-size: 2.4em;
-  background: #f00;
-  padding: 0.2em;
+  background: #3a3;
+  padding: 0.2em 1em;
 }
 
 #TooManyReplays {
   visibility: hidden;
   color: white;
   position: Absolute;
-  left: 12em;
-  top: 480px;
+  left: 14em;
+  top: 200px;
   font-weight: bold;
   font-size: 2.4em;
   background: #0cc;
-  padding: 0.2em;
+  padding: 0.2em 1em;
   cursor: pointer;
 }
 
