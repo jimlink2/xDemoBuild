@@ -834,16 +834,21 @@ function nextMovie(movieNumber, numberOfDigits) {
           //alert("Values not ready");
       }
       else {
-          savePlay({
-              storeId: store,
-              visitorId: lastFour,
-              mfn: pronoun,
-              faveNums: faveNums,
-              winningNumber: combinedNums,
-              playResult: playResult,
-              adNo: 0,
-              adTap: false
-          });
+        try {
+            savePlay({
+                storeId: store,
+                visitorId: lastFour,
+                mfn: pronoun,
+                faveNums: faveNums,
+                winningNumber: combinedNums,
+                playResult: playResult,
+                adNo: 0,
+                adTap: false
+            });
+        }
+        catch (error) {
+            alert("savePlay error: " + error.message);
+        }
       }
 
       document.getElementById('winning_number').innerHTML = `Hit No. ${circleStr}`;
